@@ -1,0 +1,356 @@
+/* ------------------------------
+   基本リセット
+------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    background: #fffdf7;
+    color: #333;
+}
+
+/* コンテンツを前に出すためにmainとセクションの位置を後ろに指定 */
+main {
+    position: relative;
+    z-index: 1;
+    background: radial-gradient(circle at center, 
+    #f7e0d0 0%,   /* 中心のベージュピンク */
+    #f7e8e0 50%,  /* 中間の薄ベージュピンク */
+    #fffdf7 100%); /* 外側はほぼ白 */
+}
+
+
+section, .header, .footer {
+    position: relative;
+    z-index: 2;
+}
+
+/* サブタイトル */
+
+.section-subtitle {
+    font-size: 1.6rem; /* 1.2rem → 1.6rem にサイズアップ */
+    margin-bottom: 40px;
+    color: #7c7773;
+    letter-spacing: 0.05em;
+    font-weight: 500; /* 少し太めにすると見栄えが良くなる */
+    margin-top: -1cm;
+    color: rgba(198, 134, 108, 0.85); /* 少し透け感を持たせる */
+}
+
+
+
+
+/* ------------------------------
+   雲（共通スタイル）
+------------------------------ */
+
+
+.clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%; 
+    height: 300px;
+    background-image: url('img/雲500px.png');
+    background-repeat: repeat-x;
+    background-position: 0 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+}
+
+
+/* 1: 小雲 */
+.clouds.small {
+    animation: cloudMoveSlow 155s linear infinite;
+}
+
+/* main下雲 */
+.clouds.big {
+    top: calc(100% - 250px);
+    animation: cloudMoveFast 200s linear infinite;
+}
+
+/* 3: 中雲（もとの min → min1 に修正） */
+.clouds.min1 {
+    top: 320px;
+    animation: cloudMoveMedium 200s linear infinite;
+}
+
+/* main下から2番目 */
+.clouds.min2 {
+    top: calc(100% - 500px);
+    /* top: 450px; */
+    animation: cloudMoveMedium 150s linear infinite;
+}
+
+/* 雲アニメーション */
+@keyframes cloudMoveFast {
+    from { background-position: 100% 0; }
+    to   { background-position: -100% 0; }
+}
+@keyframes cloudMoveMedium {
+    from { background-position: 100% 0; }
+    to   { background-position: -100% 0; }
+}
+@keyframes cloudMoveSlow {
+    from { background-position: 100% 0; }
+    to   { background-position: -100% 0; }
+}
+
+
+/* ------------------------------
+   ヘッダー
+------------------------------ */
+.header {
+    background-image: url('img/雲海.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 400px;
+    position: relative;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.header-inner {
+    max-width: 1366px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-rogo img {
+    height: 150px;
+}
+
+.site-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.site-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.site-menu a:hover {
+    opacity: 0.6;
+}
+
+
+/* ------------------------------
+   セクション共通
+------------------------------ */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+.top-section h2{
+    color: #f7e0d0;
+}
+
+section h2 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    letter-spacing: .1em;
+    color: rgb(252, 246, 236);
+}
+
+
+
+/* ------------------------------
+   Story（写真ギャラリー）
+------------------------------ */
+.person {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.person-photo {
+    width: 260px;
+    text-align: center;
+}
+
+.person-photo img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: .3s;
+}
+
+.person-photo img:hover {
+    transform: scale(1.04);
+}
+
+.person-photo p {
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+
+/* ------------------------------
+   Recommend
+------------------------------ */
+.item-section {
+    background: radial-gradient(circle at center, 
+    #f3ad7b 0%,   /* 中心のベージュピンク */
+    #f5d6c5 50%,  /* 中間の薄ベージュピンク */
+    #f7e9e1 100%); /* 外側はほぼ白 */
+
+}
+
+.item-section h3 {
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.item {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.item-recommend img {
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: .3s;
+}
+
+.item-recommend img:hover {
+    transform: scale(1.05);
+}
+
+
+/* ------------------------------
+   Lineup（カードグリッド）
+------------------------------ */
+.lineup {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.item-wagasi {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: #333;
+    position: relative;
+}
+
+
+
+/* 2枚重ね画像 */
+.item-wagasi img.kasane {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: opacity 0.5s ease;
+}
+
+/* 2枚目を上に重ねる */
+.item-wagasi img.kasane:nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.item-wagasi:hover img.kasane:nth-child(1) {
+    opacity: 0;
+}
+.item-wagasi:hover img.kasane:nth-child(2) {
+    opacity: 1;
+}
+
+.item-wagasi p {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+
+/* ------------------------------
+   フッター
+------------------------------ */
+.footer {
+    background-image: url('img/雲海.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 400px;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    position: relative;
+}
+
+.footer-logo {
+    font-size: 1.4rem;
+    margin-top: 10px;
+}
+
+.footer-menu ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.footer-menu a {
+    text-decoration: none;
+    color: #333;
+    transition: .3s;
+}
+
+.footer-menu a:hover {
+    opacity: 0.6;
+}
+
+
+/* ------------------------------
+   モバイル対応
+------------------------------ */
+@media (max-width: 768px) {
+
+    .person {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .person-photo {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .lineup {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .item-wagasi {
+        width: 90%;
+        max-width: 300px;
+    }
+}
